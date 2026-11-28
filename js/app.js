@@ -129,7 +129,7 @@ function initApp() {
       card.onclick = () => openPageView('product-detail', p.id);
 
       const catNames = {
-        'lumiere': 'Lumière · 3D Bridal Bouquets',
+        'lumiere': 'Petal by Rose',
         'muguet-de-mai': 'Muguet de mai',
         'clay-lily': 'Muguet de mai',
         'bridal-headpieces': 'Bridal - Headpieces',
@@ -162,7 +162,7 @@ function initApp() {
     if (!p) return;
 
     const catNames = {
-      'lumiere': 'Lumière · 3D Bridal Bouquets',
+      'lumiere': 'Petal by Rose',
       'muguet-de-mai': 'Muguet de mai',
       'clay-lily': 'Muguet de mai',
       'bridal-headpieces': 'Bridal - Headpieces',
@@ -239,7 +239,7 @@ function initApp() {
             <i data-lucide="sparkles" class="w-4 h-4 text-olive-500 shrink-0 mt-0.5"></i>
             <div>
               <strong class="text-olive-900 block font-semibold mb-0.5">Artisanal Craftsmanship:</strong>
-              ${p.category === 'lumiere' ? 'Từng cánh hoa được in 3D, uốn tạo hình bằng tay rồi phủ resin bóng, bắt sáng dịu dàng và giữ dáng lâu dài.' : 'Tạo hình hoàn toàn bằng tay từ đất sét Nhật Bản siêu nhẹ xốp, giữ nguyên vẻ đẹp mềm mại nghệ thuật cùng thời gian.'}
+              ${p.category === 'lumiere' ? 'Cánh hoa được tạo phôi bằng công nghệ, sau đó uốn, tạo dáng và phủ resin hoàn toàn bằng tay, bắt sáng dịu dàng và giữ dáng lâu dài.' : 'Tạo hình hoàn toàn bằng tay từ đất sét Nhật Bản siêu nhẹ xốp, giữ nguyên vẻ đẹp mềm mại nghệ thuật cùng thời gian.'}
             </div>
           </div>
           <div class="flex items-start gap-3">
