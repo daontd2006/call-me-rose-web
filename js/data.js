@@ -6,7 +6,7 @@
 const DEFAULT_SHOP_DATA = {
   settings: {
     shopName: "Call Me Rose",
-    slogan: "Handcrafted Clay Lily Bouquets & Fine Bridal Headpieces",
+    slogan: "Petal by petal • Moment by moment • Handcrafted in Hanoi",
     phone: "0328 921 206",
     zalo: "0328921206",
     tiktok: "https://www.tiktok.com/@callmerosetranhhoakho?_r=1&_t=ZS-98XGdcEHPkn",
