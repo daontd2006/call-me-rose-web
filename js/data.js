@@ -22,7 +22,7 @@ const DEFAULT_SHOP_DATA = {
   products: [
     {
       id: "lumiere-petite",
-      name: "Petal by Rose · Petite – Hoa Cưới Mini",
+      name: "Petal by Rose · Petite",
       category: "lumiere",
       price: 800000,
       priceLabel: "800.000đ – 1.500.000đ",
@@ -40,7 +40,7 @@ const DEFAULT_SHOP_DATA = {
     },
     {
       id: "lumiere-classic",
-      name: "Petal by Rose · Classic – Hoa Cưới Cầm Tay",
+      name: "Petal by Rose · Classic",
       category: "lumiere",
       price: 1800000,
       priceLabel: "1.800.000đ – 2.800.000đ",
@@ -58,7 +58,7 @@ const DEFAULT_SHOP_DATA = {
     },
     {
       id: "lumiere-bespoke",
-      name: "Petal by Rose · Signature – Hoa Cưới Thiết Kế Riêng",
+      name: "Petal by Rose · Signature",
       category: "lumiere",
       price: 3500000,
       priceLabel: "Từ 3.500.000đ · Báo giá riêng",
