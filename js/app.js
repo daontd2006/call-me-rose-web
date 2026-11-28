@@ -129,6 +129,7 @@ function initApp() {
       card.onclick = () => openPageView('product-detail', p.id);
 
       const catNames = {
+        'lumiere': 'Lumière · 3D Bridal Bouquets',
         'muguet-de-mai': 'Muguet de mai',
         'clay-lily': 'Muguet de mai',
         'bridal-headpieces': 'Bridal - Headpieces',
@@ -161,6 +162,7 @@ function initApp() {
     if (!p) return;
 
     const catNames = {
+      'lumiere': 'Lumière · 3D Bridal Bouquets',
       'muguet-de-mai': 'Muguet de mai',
       'clay-lily': 'Muguet de mai',
       'bridal-headpieces': 'Bridal - Headpieces',
@@ -180,7 +182,7 @@ function initApp() {
         <div class="relative rounded-3xl overflow-hidden bg-white shadow-xl aspect-[4/5] border border-olive-100/80 group">
           <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           <span class="absolute top-4 left-4 bg-olive-900/90 backdrop-blur-md text-white text-[10px] uppercase font-semibold tracking-widest px-3.5 py-1.5 rounded-full shadow-sm">
-            Handcrafted Clay
+            ${p.badge || 'Handcrafted Clay'}
           </span>
         </div>
       </div>
@@ -193,7 +195,7 @@ function initApp() {
             ${p.name}
           </h1>
           <div class="font-serif text-2xl font-semibold text-olive-800 pt-1">
-            ${priceFormatted}
+            ${p.priceLabel || priceFormatted}
           </div>
         </div>
 
@@ -201,8 +203,13 @@ function initApp() {
           ${p.description}
         </p>
 
+        ${Array.isArray(p.specs) && p.specs.length ? `
+        <ul class="space-y-2 text-xs text-olive-700">
+          ${p.specs.map(sp => `<li class="flex items-start gap-2"><span class="text-olive-400">✦</span><span>${sp}</span></li>`).join('')}
+        </ul>` : ''}
+
         <!-- Custom Note / Engraving Input -->
-        <div class="space-y-2 bg-white p-5 rounded-2xl border border-olive-200/80 shadow-sm">
+        <div class="space-y-2 bg-white p-5 rounded-2xl border border-olive-200/80 shadow-sm ${p.consultOnly ? 'hidden' : ''}">
           <label class="block text-xs font-semibold text-olive-800 uppercase tracking-wider" for="pdetail-custom-note">
             ✦ SPECIAL REQUESTS &amp; ENGRAVING:
           </label>
@@ -211,12 +218,19 @@ function initApp() {
 
         <!-- Action Buttons -->
         <div class="space-y-3 pt-2">
+          ${p.consultOnly ? `
+          <button onclick="window.open('https://zalo.me/0328921206', '_blank')" class="w-full py-4 rounded-full bg-olive-900 text-white font-serif text-xs font-semibold tracking-[0.2em] uppercase hover:bg-olive-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> ĐẶT LỊCH TƯ VẤN QUA ZALO
+          </button>
+          <p class="text-[11px] text-olive-500 text-center">Mỗi bó hoa làm riêng theo váy và bảng màu của bạn, Rose sẽ báo giá chính xác sau khi tư vấn.</p>
+          ` : `
           <button id="pdetail-add-cart-btn" class="w-full py-4 rounded-full bg-olive-900 text-white font-serif text-xs font-semibold tracking-[0.2em] uppercase hover:bg-olive-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i> ADD TO BAG
           </button>
           <button onclick="window.open('https://zalo.me/0328921206', '_blank')" class="w-full py-3.5 rounded-full bg-white text-olive-800 border border-olive-300 font-serif text-xs font-semibold tracking-[0.15em] uppercase hover:bg-olive-50 transition-all flex items-center justify-center gap-2">
             <i data-lucide="message-circle" class="w-4 h-4 text-olive-600"></i> ZALO CONSULTATION
           </button>
+          `}
         </div>
 
         <!-- Material & Delivery Guarantees -->
@@ -225,7 +239,7 @@ function initApp() {
             <i data-lucide="sparkles" class="w-4 h-4 text-olive-500 shrink-0 mt-0.5"></i>
             <div>
               <strong class="text-olive-900 block font-semibold mb-0.5">Artisanal Craftsmanship:</strong>
-              Tạo hình hoàn toàn bằng tay từ đất sét Nhật Bản siêu nhẹ xốp, giữ nguyên vẻ đẹp mềm mại nghệ thuật cùng thời gian.
+              ${p.category === 'lumiere' ? 'Từng cánh hoa được in 3D, uốn tạo hình bằng tay rồi phủ resin bóng, bắt sáng dịu dàng và giữ dáng lâu dài.' : 'Tạo hình hoàn toàn bằng tay từ đất sét Nhật Bản siêu nhẹ xốp, giữ nguyên vẻ đẹp mềm mại nghệ thuật cùng thời gian.'}
             </div>
           </div>
           <div class="flex items-start gap-3">
@@ -239,7 +253,8 @@ function initApp() {
       </div>
     `;
 
-    document.getElementById('pdetail-add-cart-btn').onclick = () => {
+    const addCartBtn = document.getElementById('pdetail-add-cart-btn');
+    if (addCartBtn) addCartBtn.onclick = () => {
       const note = document.getElementById('pdetail-custom-note').value;
       addToCart(p.id, note);
     };
@@ -248,7 +263,7 @@ function initApp() {
     const relatedGrid = document.getElementById('related-products-grid');
     relatedGrid.innerHTML = '';
 
-    const relatedItems = store.data.products.filter(item => item.id !== p.id).slice(0, 3);
+    const relatedItems = store.data.products.filter(item => item.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
     relatedItems.forEach(rel => {
       const relPriceFormatted = new Intl.NumberFormat('vi-VN').format(rel.price) + 'đ';
       const relCatDisplay = catNames[rel.category] || rel.category;
@@ -318,6 +333,7 @@ function initApp() {
   // --- RENDER BLOG SECTION ---
   function renderBlogs() {
     const grid = document.getElementById('blog-grid');
+    if (!grid) return;
     grid.innerHTML = '';
 
     store.data.blogs.forEach(b => {
@@ -373,7 +389,8 @@ function initApp() {
 
   // --- MINIMALIST LOGIN MODAL ---
   const loginModal = document.getElementById('login-modal');
-  document.getElementById('open-login-btn').onclick = () => loginModal.classList.remove('hidden');
+  const openLoginBtn = document.getElementById('open-login-btn');
+  if (openLoginBtn) openLoginBtn.onclick = () => loginModal.classList.remove('hidden');
   document.getElementById('close-login-btn').onclick = () => loginModal.classList.add('hidden');
   document.getElementById('close-login-backdrop').onclick = () => loginModal.classList.add('hidden');
 
