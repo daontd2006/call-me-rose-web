@@ -22,17 +22,17 @@ const DEFAULT_SHOP_DATA = {
   products: [
     {
       id: "lumiere-petite",
-      name: "Lumière Petite – Hoa Cưới In 3D Mini",
+      name: "Petal by Rose · Petite – Hoa Cưới Mini",
       category: "lumiere",
       price: 800000,
       priceLabel: "800.000đ – 1.500.000đ",
       consultOnly: true,
-      badge: "3D-Printed · Hand-shaped",
-      image: "assets/lumiere_petite.svg",
-      description: "Bó hoa nhỏ và hoa cài áo in 3D từng cánh, uốn tạo hình bằng tay rồi phủ resin bóng. Dành cho phù dâu, lễ ăn hỏi hoặc buổi chụp pre-wedding.",
+      badge: "Hand-shaped · Resin finish",
+      image: "assets/petal_petite.svg",
+      description: "Bó hoa nhỏ và hoa cài áo với từng cánh được uốn tạo hình bằng tay rồi phủ resin bóng. Dành cho phù dâu, lễ ăn hỏi hoặc buổi chụp pre-wedding.",
       specs: [
         "Bó mini 3–5 bông hoặc hoa cài áo, theo bảng màu có sẵn",
-        "Cánh hoa in 3D, tạo hình thủ công, phủ resin bắt sáng",
+        "Từng cánh hoa tạo hình thủ công, phủ resin bắt sáng",
         "Phù hợp: phù dâu, lễ ăn hỏi, chụp ảnh pre-wedding",
         "Đóng hộp quà, giao tận tay tại Hà Nội hoặc ship toàn quốc"
       ],
@@ -40,14 +40,14 @@ const DEFAULT_SHOP_DATA = {
     },
     {
       id: "lumiere-classic",
-      name: "Lumière Classic – Hoa Cưới Cầm Tay In 3D",
+      name: "Petal by Rose · Classic – Hoa Cưới Cầm Tay",
       category: "lumiere",
       price: 1800000,
       priceLabel: "1.800.000đ – 2.800.000đ",
       consultOnly: true,
-      badge: "3D-Printed · Hand-shaped",
-      image: "assets/lumiere_classic.svg",
-      description: "Bó hoa cô dâu phong cách Hàn Quốc, tông pastel, dáng hoa bay tự nhiên. Từng cánh được in 3D, uốn bằng tay và phủ resin để bắt sáng dịu dàng trong mọi khung hình.",
+      badge: "Hand-shaped · Resin finish",
+      image: "assets/petal_classic.svg",
+      description: "Bó hoa cô dâu phong cách Hàn Quốc, tông pastel, dáng hoa bay tự nhiên. Từng cánh được uốn bằng tay và phủ resin để bắt sáng dịu dàng trong mọi khung hình.",
       specs: [
         "Bó hoa cô dâu kích thước vừa, dáng hoa bay tự nhiên",
         "Chọn 1 trong 4 bảng màu signature của Call Me Rose",
@@ -58,17 +58,17 @@ const DEFAULT_SHOP_DATA = {
     },
     {
       id: "lumiere-bespoke",
-      name: "Lumière Bespoke – Hoa Cưới Thiết Kế Riêng",
+      name: "Petal by Rose · Signature – Hoa Cưới Thiết Kế Riêng",
       category: "lumiere",
       price: 3500000,
       priceLabel: "Từ 3.500.000đ · Báo giá riêng",
       consultOnly: true,
-      badge: "Bespoke · Made for one",
-      image: "assets/lumiere_bespoke.svg",
-      description: "Bó hoa được thiết kế từ đầu theo chiếc váy, concept và câu chuyện của riêng bạn. Rose phác thảo dáng hoa, phối màu và thiết kế từng cánh trước khi in và chế tác thủ công.",
+      badge: "Signature · Made for one",
+      image: "assets/petal_signature.svg",
+      description: "Bó hoa được thiết kế từ đầu theo chiếc váy, concept và câu chuyện của riêng bạn. Rose phác thảo dáng hoa, phối màu và tạo hình từng cánh hoàn toàn thủ công.",
       specs: [
         "Thiết kế riêng: phối màu theo váy, có thể tái hiện loài hoa bạn yêu thích",
-        "Duyệt bản phác thảo trước khi bắt đầu in",
+        "Duyệt bản phác thảo trước khi bắt đầu làm",
         "Kèm hoa cài áo chú rể đồng bộ",
         "Thời gian làm khoảng 14–21 ngày, nên đặt trước ít nhất 4 tuần"
       ],
@@ -233,12 +233,11 @@ class ShopStore {
       const saved = localStorage.getItem(this.storageKey);
       if (saved) {
         const data = JSON.parse(saved);
-        // Add the Lumière line to browsers that saved data before it existed
+        // Keep the signature bouquet line (Petal by Rose) current in browsers
+        // that saved shop data earlier: refresh it from the defaults, on top.
         if (data && Array.isArray(data.products)) {
-          const missing = DEFAULT_SHOP_DATA.products.filter(
-            p => p.category === 'lumiere' && !data.products.some(s => s.id === p.id)
-          );
-          if (missing.length) data.products = [...missing, ...data.products];
+          const line = DEFAULT_SHOP_DATA.products.filter(p => p.category === 'lumiere');
+          data.products = [...line, ...data.products.filter(p => p.category !== 'lumiere')];
         }
         return data;
       }
